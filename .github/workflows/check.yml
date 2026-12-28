@@ -1,0 +1,37 @@
+name: Check
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  micro:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -qy tmux
+          curl -fsSLO "https://github.com/zyedidia/micro/releases/download/v2.0.15/micro-2.0.15-linux64-static.tar.gz"
+          echo "267d238eac1e26ed053d13d4d48bd421b87f9eb538b604f0b2f74a85598b6cc2  micro-2.0.15-linux64-static.tar.gz" | sha256sum -c
+          tar xzf micro-*.tar.gz --strip-components=1 --wildcards '*/micro'
+      - run: tests/run.sh ./micro
+
+  themes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: scripts/themes.sh --check
