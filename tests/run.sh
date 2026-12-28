@@ -74,9 +74,11 @@ cat >"$hub" <<'END'
 exit 0
 END
 chmod +x "$hub"; echo "$hub" >"$XDG_DATA_HOME/themespace/program"
+cp "$here/data/theme.micro" "$config/colorschemes/themespace-hub.micro"
 menu
 shows "Also changes Zed" || fail "it doesn't say what else changes"
 hides Comfy || fail "the plugin's own themes are there too"
+hides themespace-hub || fail "the hub's own file is there"
 find_theme "From the hub"; tmux send-keys Enter
 until_so "not put on" colored "1;2;3"
 [ ! -e "$XDG_STATE_HOME/themespace/micro" ] || fail "the old pick is kept"

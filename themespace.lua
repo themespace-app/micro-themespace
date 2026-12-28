@@ -108,7 +108,8 @@ local function with_installed(on)
   local all = config.ListRuntimeFiles(config.RTColorscheme)
   for i = 1, #all do
     local name = all[i]
-    if name ~= "themespace" and not seen[name] then
+    -- Ours, and the hub's.
+    if name ~= "themespace" and name ~= "themespace-hub" and not seen[name] then
       seen[name] = true
       local _, gone = os.Stat(config.ConfigDir .. "/colorschemes/" .. name .. ".micro")
       local list = gone == nil and mine or built_in
