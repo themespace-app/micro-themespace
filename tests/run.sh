@@ -74,7 +74,7 @@ cat >"$hub" <<'END'
 exit 0
 END
 chmod +x "$hub"; echo "$hub" >"$XDG_DATA_HOME/themespace/program"
-cp "$here/data/theme.micro" "$config/colorschemes/themespace-hub.micro"
+mkdir -p "$XDG_CONFIG_HOME/micro/colorschemes"; cp "$here/data/theme.micro" "$XDG_CONFIG_HOME/micro/colorschemes/themespace-hub.micro"
 menu
 shows "Also changes Zed" || fail "it doesn't say what else changes"
 hides Comfy || fail "the plugin's own themes are there too"
