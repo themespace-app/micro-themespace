@@ -16,7 +16,7 @@ local function read()
   for line in config.ReadRuntimeFile(data, "themes"):gmatch("[^\n]+") do
     if not names then
       names = {}
-      for name in line:gmatch("%S+") do
+      for name in line:match("^[^\t]*"):gmatch("%S+") do
         names[#names + 1] = name
       end
     else
