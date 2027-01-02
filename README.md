@@ -2,17 +2,22 @@
 
 <p>
   <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/license-dark.svg"><img src="docs/readme/license-light.svg" height="22" alt="license: MIT"></picture></a>
-  <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 447"></picture></a>
+  <a href="https://themespace.app/explore"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/themes-dark.svg"><img src="docs/readme/themes-light.svg" height="22" alt="themes: 661"></picture></a>
 </p>
 
 Press `Ctrl` `E` in micro, type `themespace`, press Enter. Pick a theme with Enter, and it's on at once.
 
-- **447 themes come with it**, and the ones micro already has are in the same list.
+- **661 themes come with it**, and the ones micro already has are in the same list. Type to find one.
+- **Tabs** for your favorites, your own, ThemeSpace's, what people share, and collections. `Tab` goes
+  through them, and `Ctrl` `F` makes a theme a favorite.
+- **More online.** Community has what people publish on [themespace.app](https://themespace.app/explore).
+  `Ctrl` `O` imports a theme by its code or link. What you pick or star there stays, also without internet.
 - **It stays the next time micro starts**, as micro's own `colorscheme` setting.
 - **"My own settings"**, last in the list, goes back to what you had.
-- **By name too:** `themespace dracula`.
+- **Without the list too:** `themespace dracula`, `themespace favorite dracula`, `themespace import` with
+  a code, and `themespace community` to open it there.
 
-It works offline, contacts nobody, and needs nothing else installed.
+It works offline. Only Community and importing contact ThemeSpace. They send what you typed, and need curl.
 
 ## Install it
 
